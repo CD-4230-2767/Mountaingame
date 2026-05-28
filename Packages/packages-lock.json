@@ -22,7 +22,11 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.feature.development": {
+<<<<<<< HEAD
       "version": "1.0.2",
+=======
+      "version": "1.0.1",
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
       "depth": 0,
       "source": "builtin",
       "dependencies": {
@@ -61,7 +65,11 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.inputsystem": {
+<<<<<<< HEAD
       "version": "1.17.0",
+=======
+      "version": "1.14.2",
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -76,9 +84,26 @@
       "dependencies": {},
       "url": "https://packages.unity.com"
     },
+<<<<<<< HEAD
     "com.unity.settings-manager": {
       "version": "2.1.0",
       "depth": 2,
+=======
+    "com.unity.probuilder": {
+      "version": "5.2.4",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.modules.imgui": "1.0.0",
+        "com.unity.modules.physics": "1.0.0",
+        "com.unity.settings-manager": "1.0.3"
+      },
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.settings-manager": {
+      "version": "2.1.0",
+      "depth": 1,
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"
@@ -105,7 +130,11 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.textmeshpro": {
+<<<<<<< HEAD
       "version": "3.0.9",
+=======
+      "version": "3.0.7",
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -114,7 +143,11 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.timeline": {
+<<<<<<< HEAD
       "version": "1.8.10",
+=======
+      "version": "1.7.7",
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -126,7 +159,11 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.ugui": {
+<<<<<<< HEAD
       "version": "2.0.0",
+=======
+      "version": "1.0.0",
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
       "depth": 0,
       "source": "builtin",
       "dependencies": {
@@ -135,7 +172,11 @@
       }
     },
     "com.unity.visualscripting": {
+<<<<<<< HEAD
       "version": "1.9.9",
+=======
+      "version": "1.9.4",
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
       "depth": 0,
       "source": "registry",
       "dependencies": {

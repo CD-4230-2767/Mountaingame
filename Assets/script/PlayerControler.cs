@@ -4,8 +4,15 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
 
+<<<<<<< HEAD
 public class PlayerControler : MonoBehaviour
 {
+=======
+
+public class PlayerControler : MonoBehaviour
+{
+
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
     public float jumpForce = 5f;
     private bool isGrounded;
     private Rigidbody rb;
@@ -22,7 +29,15 @@ public class PlayerControler : MonoBehaviour
     public TextMeshProUGUI countText;
     public TextMeshProUGUI resultText;
 
+<<<<<<< HEAD
     public ParticleSystem deathEffect;
+=======
+    public AudioClip jumpSound;
+    public AudioClip speedSound;
+    public AudioClip winSound;
+
+    private AudioSource audioSource;
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
 
     public GameObject panel;
 
@@ -30,6 +45,11 @@ public class PlayerControler : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
 
+<<<<<<< HEAD
+=======
+        audioSource = GetComponent<AudioSource>();
+
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
         cotJum = 0;
         cotSpe = 0;
         count = 0;
@@ -98,6 +118,7 @@ public class PlayerControler : MonoBehaviour
     {
         if (other.CompareTag("pickUp"))
         {
+<<<<<<< HEAD
             AudioSource audio = other.GetComponent<AudioSource>();
 
             if (audio != null)
@@ -110,10 +131,19 @@ public class PlayerControler : MonoBehaviour
             SetCountText();
 
             Destroy(other.gameObject, 1f);
+=======
+            other.gameObject.SetActive(false);
+            count++;
+
+            audioSource.PlayOneShot(winSound);
+
+            SetCountText();
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
         }
 
         else if (other.CompareTag("pickup_Spe"))
         {
+<<<<<<< HEAD
             AudioSource audio = other.GetComponent<AudioSource>();
 
             if (audio != null)
@@ -126,10 +156,17 @@ public class PlayerControler : MonoBehaviour
             SetCountText();
 
             Destroy(other.gameObject, 1f);
+=======
+            other.gameObject.SetActive(false);
+            cotSpe++;
+            audioSource.PlayOneShot(speedSound);
+            SetCountText();
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
         }
 
         else if (other.CompareTag("pickup_Jum"))
         {
+<<<<<<< HEAD
             AudioSource audio = other.GetComponent<AudioSource>();
 
             if (audio != null)
@@ -142,6 +179,12 @@ public class PlayerControler : MonoBehaviour
             SetCountText();
 
             Destroy(other.gameObject, 1f);
+=======
+            other.gameObject.SetActive(false);
+            cotJum++;
+            audioSource.PlayOneShot(jumpSound);
+            SetCountText();
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
         }
 
         else if (other.CompareTag("Trampas"))
@@ -149,11 +192,16 @@ public class PlayerControler : MonoBehaviour
             resultText.text = "YOU LOSE!";
             resultText.gameObject.SetActive(true);
 
+<<<<<<< HEAD
             deathEffect.Play();
 
             rb.isKinematic = true;
 
             GetComponent<MeshRenderer>().enabled = false;
+=======
+            rb.isKinematic = true;
+            gameObject.SetActive(false);
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
         }
 
         else if (other.CompareTag("Trapas"))
@@ -161,11 +209,16 @@ public class PlayerControler : MonoBehaviour
             resultText.text = "YOU LOSE!";
             resultText.gameObject.SetActive(true);
 
+<<<<<<< HEAD
             deathEffect.Play();
 
             rb.isKinematic = true;
 
             GetComponent<MeshRenderer>().enabled = false;
+=======
+            rb.isKinematic = true;
+            gameObject.SetActive(false);
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
         }
     }
 }

@@ -51,5 +51,9 @@
         "temp/": true,
         "Temp/": true
     },
+<<<<<<< HEAD
     "dotnet.defaultSolution": "Mountaingame-master.sln"
+=======
+    "dotnet.defaultSolution": "MountainGame.sln"
+>>>>>>> b03cb380b8361730ddb32a3047035e2d196aea05
 }
