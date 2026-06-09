@@ -1,42 +1,29 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
 
-
 public class PlayerControler : MonoBehaviour
 {
-
     public float jumpForce = 5f;
+    public float speed = 5f;
+
     private bool isGrounded;
     private Rigidbody rb;
-
-    private float movementX;
-    private float movementY;
 
     private int cotJum;
     private int cotSpe;
     private int count;
 
-    public float speed = 5f;
+    public ParticleSystem deathEffect;
 
     public TextMeshProUGUI countText;
     public TextMeshProUGUI resultText;
-
-    public AudioClip jumpSound;
-    public AudioClip speedSound;
-    public AudioClip winSound;
-
-    private AudioSource audioSource;
-
     public GameObject panel;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-
-        audioSource = GetComponent<AudioSource>();
 
         cotJum = 0;
         cotSpe = 0;
@@ -48,14 +35,6 @@ public class PlayerControler : MonoBehaviour
 
         panel.SetActive(true);
         StartCoroutine(ClosePanelAfterTime());
-    }
-
-    void OnMove(InputValue movementValue)
-    {
-        Vector2 movementVector = movementValue.Get<Vector2>();
-
-        movementX = movementVector.x;
-        movementY = movementVector.y;
     }
 
     IEnumerator ClosePanelAfterTime()
@@ -108,44 +87,40 @@ public class PlayerControler : MonoBehaviour
         {
             other.gameObject.SetActive(false);
             count++;
-
-            audioSource.PlayOneShot(winSound);
-
             SetCountText();
         }
-
         else if (other.CompareTag("pickup_Spe"))
         {
             other.gameObject.SetActive(false);
             cotSpe++;
-            audioSource.PlayOneShot(speedSound);
             SetCountText();
         }
-
         else if (other.CompareTag("pickup_Jum"))
         {
             other.gameObject.SetActive(false);
             cotJum++;
-            audioSource.PlayOneShot(jumpSound);
             SetCountText();
         }
-
-        else if (other.CompareTag("Trampas"))
+        else if (other.CompareTag("Trampas") || other.CompareTag("Trapas"))
         {
-            resultText.text = "YOU LOSE!";
-            resultText.gameObject.SetActive(true);
+            StartCoroutine(Muerte());
+        }
+    }
 
-            rb.isKinematic = true;
-            gameObject.SetActive(false);
+    private IEnumerator Muerte()
+    {
+        if (deathEffect != null)
+        {
+            deathEffect.Play();
         }
 
-        else if (other.CompareTag("Trapas"))
-        {
-            resultText.text = "YOU LOSE!";
-            resultText.gameObject.SetActive(true);
+        resultText.text = "YOU LOSE!";
+        resultText.gameObject.SetActive(true);
 
-            rb.isKinematic = true;
-            gameObject.SetActive(false);
-        }
+        rb.isKinematic = true;
+
+        yield return new WaitForSeconds(2f);
+
+        gameObject.SetActive(false);
     }
 }

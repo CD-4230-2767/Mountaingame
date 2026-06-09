@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6254445539687304810}
   - component: {fileID: 5971027498823091095}
   - component: {fileID: 7422138947366882136}
+  - component: {fileID: 1025507120663645512}
   m_Layer: 0
   m_Name: pickUp_Spe
   m_TagString: Untagged
@@ -118,3 +119,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bb976820eedec148a6d22975b7ca473, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1025507120663645512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9135212065303971072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18e7ab2639e2f194cade266b6cb8f1ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  efectoPrefab: {fileID: 0}

@@ -12,6 +12,9 @@ TagManager:
   - Trapas
   - pickUp
   - Trampas
+  - effectM
+  - EffectObject
+  - deathEffect
   layers:
   - Default
   - TransparentFX
